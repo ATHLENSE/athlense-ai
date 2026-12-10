@@ -17,10 +17,12 @@ h2{font-size:21px}
 .label{color:#91a5c5;font-size:13px}
 .value{font-size:25px;font-weight:bold;margin-top:12px}
 section{margin-top:30px}
-input,select,button{padding:12px;border-radius:7px;border:1px solid #344761;background:#101a2c;color:white;margin:5px 4px 5px 0}
-button{background:#315ee8;cursor:pointer}
+input{padding:12px;border-radius:7px;border:1px solid #344761;background:#101a2c;color:white;margin:5px 4px 5px 0;max-width:100%}
+button{padding:12px;border-radius:7px;border:0;background:#315ee8;color:white;cursor:pointer;margin:5px}
 button:hover{background:#4775ff}
-table{width:100%;border-collapse:collapse;margin-top:15px}
+.delete{background:#8b3040}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:15px;min-width:520px}
 th,td{text-align:left;padding:13px;border-bottom:1px solid #263752}
 th{color:#91a5c5}
 .notice{color:#a9bad5;font-size:13px;line-height:1.6}
@@ -37,92 +39,171 @@ footer{padding:30px 7%;color:#7185a6}
 <div class="grid">
 <div class="card"><div class="label">SPORT</div><div class="value">NBA</div></div>
 <div class="card"><div class="label">RESEARCH MODE</div><div class="value">Active</div></div>
-<div class="card"><div class="label">DATA CONNECTION</div><div class="value">Demo</div></div>
+<div class="card"><div class="label">DATA CONNECTION</div><div class="value">Manual</div></div>
 <div class="card"><div class="label">FORECASTS LOGGED</div><div class="value" id="count">0</div></div>
 </div>
 
 <section>
 <h2>Player Research</h2>
-<p class="notice">Enter statistics to create a research record. These figures are manually entered, not live data.</p>
+<p class="notice">Enter player statistics. Records save automatically in this browser.</p>
 <input id="player" placeholder="Player name">
 <input id="team" placeholder="Team">
-<input id="points" type="number" placeholder="Points">
-<input id="rebounds" type="number" placeholder="Rebounds">
-<input id="assists" type="number" placeholder="Assists">
+<input id="points" type="number" min="0" placeholder="Points">
+<input id="rebounds" type="number" min="0" placeholder="Rebounds">
+<input id="assists" type="number" min="0" placeholder="Assists">
 <button onclick="addPlayer()">Add Research</button>
+<div class="table-wrap">
 <table>
-<thead><tr><th>Player</th><th>Team</th><th>Points</th><th>Rebounds</th><th>Assists</th></tr></thead>
+<thead><tr><th>Player</th><th>Team</th><th>Points</th><th>Rebounds</th><th>Assists</th><th>Action</th></tr></thead>
 <tbody id="records"></tbody>
 </table>
+</div>
 </section>
 
 <section>
 <h2>Forecast Tracking</h2>
-<p class="notice">Record research forecasts and compare them with actual results. This helps measure accuracy over time.</p>
+<p class="notice">Compare a recorded forecast with the actual result. This is a research log, not a betting tool.</p>
 <input id="forecastName" placeholder="Player / team">
 <input id="forecast" placeholder="Forecast">
 <input id="actual" placeholder="Actual result">
 <button onclick="addForecast()">Log Result</button>
+<div class="table-wrap">
 <table>
-<thead><tr><th>Subject</th><th>Forecast</th><th>Actual</th><th>Outcome</th></tr></thead>
+<thead><tr><th>Subject</th><th>Forecast</th><th>Actual</th><th>Outcome</th><th>Action</th></tr></thead>
 <tbody id="forecastRecords"></tbody>
 </table>
+</div>
 </section>
+<p class="notice" id="saveStatus">Your records are stored locally in this browser.</p>
 </main>
 <footer>ATHLENSE AI · Research prototype · No live data connection yet</footer>
+
 <script>
-let count=0;
-function addPlayer(){
-const p=document.getElementById('player').value.trim();
-const t=document.getElementById('team').value.trim();
-const pts=document.getElementById('points').value;
-const r=document.getElementById('rebounds').value;
-const a=document.getElementById('assists').value;
-if(!p||!t||pts===""||r===""||a===""){alert("Complete all player fields.");return;}
-const row=document.createElement('tr');
-[p,t,pts,r,a].forEach(v=>{const cell=document.createElement('td');cell.textContent=v;row.appendChild(cell);});
-document.getElementById('records').appendChild(row);
-document.getElementById('player').value="";
-document.getElementById('team').value="";
-document.getElementById('points').value="";
-document.getElementById('rebounds').value="";
-document.getElementById('assists').value="";
+let players = [];
+let forecasts = [];
+
+function saveData(){
+  try{
+    localStorage.setItem("athlensePlayers",JSON.stringify(players));
+    localStorage.setItem("athlenseForecasts",JSON.stringify(forecasts));
+    document.getElementById("saveStatus").textContent =
+      "Saved in this browser.";
+  }catch(error){
+    document.getElementById("saveStatus").textContent =
+      "Could not save. Check your browser storage settings.";
+  }
 }
+
+function loadData(){
+  try{
+    players=JSON.parse(localStorage.getItem("athlensePlayers")||"[]");
+    forecasts=JSON.parse(localStorage.getItem("athlenseForecasts")||"[]");
+    if(!Array.isArray(players))players=[];
+    if(!Array.isArray(forecasts))forecasts=[];
+  }catch(error){
+    players=[];
+    forecasts=[];
+  }
+  render();
+}
+
+function render(){
+  const playerBody=document.getElementById("records");
+  const forecastBody=document.getElementById("forecastRecords");
+  playerBody.replaceChildren();
+  forecastBody.replaceChildren();
+
+  players.forEach((p,index)=>{
+    const row=document.createElement("tr");
+    [p.name,p.team,p.points,p.rebounds,p.assists].forEach(value=>{
+      const cell=document.createElement("td");
+      cell.textContent=value;
+      row.appendChild(cell);
+    });
+    const action=document.createElement("td");
+    const btn=document.createElement("button");
+    btn.className="delete";
+    btn.textContent="Delete";
+    btn.onclick=()=>deletePlayer(index);
+    action.appendChild(btn);
+    row.appendChild(action);
+    playerBody.appendChild(row);
+  });
+
+  forecasts.forEach((f,index)=>{
+    const row=document.createElement("tr");
+    [f.name,f.forecast,f.actual,
+     f.forecast===f.actual?"Match":"Different"].forEach(value=>{
+      const cell=document.createElement("td");
+      cell.textContent=value;
+      row.appendChild(cell);
+    });
+    const action=document.createElement("td");
+    const btn=document.createElement("button");
+    btn.className="delete";
+    btn.textContent="Delete";
+    btn.onclick=()=>deleteForecast(index);
+    action.appendChild(btn);
+    row.appendChild(action);
+    forecastBody.appendChild(row);
+  });
+
+  document.getElementById("count").textContent=forecasts.length;
+}
+
+function addPlayer(){
+  const name=document.getElementById("player").value.trim();
+  const team=document.getElementById("team").value.trim();
+  const points=document.getElementById("points").value;
+  const rebounds=document.getElementById("rebounds").value;
+  const assists=document.getElementById("assists").value;
+
+  if(!name||!team||points===""||rebounds===""||assists===""){
+    alert("Complete all player fields.");
+    return;
+  }
+
+  players.push({name,team,points,rebounds,assists});
+  saveData();
+  render();
+
+  ["player","team","points","rebounds","assists"].forEach(id=>{
+    document.getElementById(id).value="";
+  });
+}
+
 function addForecast(){
-const n=document.getElementById('forecastName').value.trim();
-const f=document.getElementById('forecast').value.trim();
-const a=document.getElementById('actual').value.trim();
-if(!n||!f||!a){alert("Complete all forecast fields.");return;}
-const row=document.createElement('tr');
-[n,f,a,f===a?"Match":"Different"].forEach(v=>{const cell=document.createElement('td');cell.textContent=v;row.appendChild(cell);});
-document.getElementById('forecastRecords').appendChild(row);
-count++;
-document.getElementById('count').textContent=count;
-document.getElementById('forecastName').value="";
-document.getElementById('forecast').value="";
-document.getElementById('actual').value="";
-}// ATHLENSE AI - Automatic browser saving
-const originalAddPlayer = addPlayer;
-addPlayer = function() {
-  originalAddPlayer();
-  localStorage.setItem("athlensePlayers", document.getElementById("records").innerHTML);
-};
+  const name=document.getElementById("forecastName").value.trim();
+  const forecast=document.getElementById("forecast").value.trim();
+  const actual=document.getElementById("actual").value.trim();
 
-const originalAddForecast = addForecast;
-addForecast = function() {
-  originalAddForecast();
-  localStorage.setItem("athlenseForecasts", document.getElementById("forecastRecords").innerHTML);
-};
+  if(!name||!forecast||!actual){
+    alert("Complete all forecast fields.");
+    return;
+  }
 
-window.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("records").innerHTML =
-    localStorage.getItem("athlensePlayers") || "";
+  forecasts.push({name,forecast,actual});
+  saveData();
+  render();
 
-  document.getElementById("forecastRecords").innerHTML =
-    localStorage.getItem("athlenseForecasts") || "";
+  ["forecastName","forecast","actual"].forEach(id=>{
+    document.getElementById(id).value="";
+  });
+}
 
-  count = document.getElementById("forecastRecords").children.length;
-  document.getElementById("count").textContent = count;
+function deletePlayer(index){
+  players.splice(index,1);
+  saveData();
+  render();
+}
+
+function deleteForecast(index){
+  forecasts.splice(index,1);
+  saveData();
+  render();
+}
+
+loadData();
 </script>
 </body>
 </html>
