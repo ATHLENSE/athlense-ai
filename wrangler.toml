@@ -1,1 +1,8 @@
+name = "athlense-api"
+main = "worker.js"
+compatibility_date = "2026-12-10"
 
+[[d1_databases]]
+binding = "DB"
+database_name = "athlense-db"
+database_id = "1f89428d-4ec4-4901-8b57-f412827b963b"
