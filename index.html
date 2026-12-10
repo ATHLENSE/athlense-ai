@@ -1,1 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATHLENSE AI | Sports Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1120;color:#edf2ff;font-family:Arial,sans-serif}
+header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #243047}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px}
+.logo span{color:#58a6ff}
+.tag{color:#8fa4c4;font-size:12px}
+main{max-width:1250px;margin:auto;padding:35px 5%}
+h1{font-size:32px;margin-bottom:8px}
+.sub{color:#91a0b9}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+.card{background:#141f33;border:1px solid #263650;border-radius:13px;padding:20px}
+.card small{color:#92a4c2}
+.number{font-size:28px;font-weight:bold;margin-top:12px}
+.section{margin-top:35px}
+.section h2{font-size:20px}
+.panel{background:#141f33;border:1px solid #263650;border-radius:13px;padding:20px;margin-top:15px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{background:#1d304c;color:#dceaff;border:1px solid #344b6b;padding:10px 16px;border-radius:8px;cursor:pointer}
+button.active{background:#2563a8;border-color:#58a6ff}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #293951}
+th{color:#91a6c8;font-size:12px}
+.muted{color:#92a4c2}
+footer{padding:30px 5%;text-align:center;color:#71819c;font-size:12px}
+input{background:#0b1425;color:white;border:1px solid #344b6b;padding:12px;border-radius:8px;width:100%;max-width:350px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}main{padding-top:25px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}h1{font-size:25px}header{padding:18px 5%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">ATHLENSE<span> AI</span></div>
+ <div class="tag">SPORTS INTELLIGENCE</div>
+</header>
+<main>
+ <h1>Research Dashboard</h1>
+ <p class="sub">Understand the data. Explore the game. Improve your forecasts.</p>
 
+ <div class="grid">
+  <div class="card"><small>SPORTS COVERAGE</small><div class="number">04</div><small>Initial categories</small></div>
+  <div class="card"><small>RESEARCH RECORDS</small><div class="number" id="records">00</div><small>Demo records</small></div>
+  <div class="card"><small>MODEL STATUS</small><div class="number">Demo</div><small>Awaiting real data</small></div>
+  <div class="card"><small>FORECAST TRACKING</small><div class="number">Ready</div><small>Accuracy tracking setup</small></div>
+ </div>
+
+ <div class="section">
+  <h2>Explore sports</h2>
+  <div class="tabs">
+   <button class="active" onclick="showSport('All',this)">All</button>
+   <button onclick="showSport('Basketball',this)">Basketball</button>
+   <button onclick="showSport('AFL',this)">AFL</button>
+   <button onclick="showSport('Tennis',this)">Tennis</button>
+   <button onclick="showSport('Racing',this)">Racing</button>
+  </div>
+ </div>
+
+ <div class="section">
+  <h2>Research workspace</h2>
+  <div class="panel">
+   <input id="search" placeholder="Search a team, player or event..." oninput="filterRows()">
+   <table>
+    <thead><tr><th>SPORT</th><th>RESEARCH AREA</th><th>STATUS</th></tr></thead>
+    <tbody id="rows">
+     <tr data-sport="Basketball"><td>Basketball</td><td>Player statistics</td><td>Demo</td></tr>
+     <tr data-sport="AFL"><td>AFL</td><td>Team and player form</td><td>Demo</td></tr>
+     <tr data-sport="Tennis"><td>Tennis</td><td>Player performance</td><td>Demo</td></tr>
+     <tr data-sport="Racing"><td>Racing</td><td>Form and sectional times</td><td>Demo</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+
+ <div class="section">
+  <h2>Forecast methodology</h2>
+  <div class="grid">
+   <div class="card"><small>01 — COLLECT</small><p>Gather reliable statistics and event information.</p></div>
+   <div class="card"><small>02 — ANALYSE</small><p>Compare form, matchups and relevant conditions.</p></div>
+   <div class="card"><small>03 — ESTIMATE</small><p>Produce probability estimates with uncertainty.</p></div>
+   <div class="card"><small>04 — REVIEW</small><p>Compare forecasts against actual results.</p></div>
+  </div>
+ </div>
+ <p class="muted">All displayed content is demonstration data. No live data feeds or validated forecasting model are connected yet.</p>
+</main>
+<footer>ATHLENSE AI · SPORTS RESEARCH & ANALYTICS</footer>
+<script>
+function showSport(sport,button){
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.querySelectorAll('#rows tr').forEach(row=>{
+  row.style.display=(sport==='All'||row.dataset.sport===sport)?'':'none';
+ });
+}
+function filterRows(){
+ const term=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('#rows tr').forEach(row=>{
+  row.style.display=row.innerText.toLowerCase().includes(term)?'':'none';
+ });
+}
+</script>
+</body>
+</html>
