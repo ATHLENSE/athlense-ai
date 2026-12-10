@@ -675,5 +675,143 @@ function init(){
 }
 init();
 </script>
+ <div id="athlense-cloud" style="margin:30px;padding:24px;background:#0e1d31;color:white;border:1px solid #263b55;border-radius:14px;font-family:Arial,sans-serif">
+  <h2>ATHLENSE — Historical Data & Predictions</h2>
+  <p id="athlense-status">Connecting to ATHLENSE API...</p>
+
+  <label>Sport</label>
+  <select id="ath-sport">
+    <option value="nba">NBA</option>
+    <option value="afl">AFL</option>
+    <option value="soccer">English Premier League</option>
+  </select>
+
+  <label>Season</label>
+  <input id="ath-season" value="2025-26">
+
+  <button id="ath-sync">Sync historical season</button>
+
+  <hr>
+
+  <h3>Match prediction</h3>
+  <input id="ath-home" placeholder="Home team">
+  <input id="ath-away" placeholder="Away team">
+  <button id="ath-predict">Generate prediction</button>
+
+  <div id="ath-results" style="margin-top:20px"></div>
+</div>
+
+<style>
+#athlense-cloud input,
+#athlense-cloud select {
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  padding:12px;
+  margin:8px 0 16px;
+  background:#071323;
+  color:white;
+  border:1px solid #38506d;
+  border-radius:7px;
+}
+
+#athlense-cloud button {
+  padding:12px 18px;
+  margin:8px 5px 12px 0;
+  background:#2563eb;
+  color:white;
+  border:0;
+  border-radius:7px;
+  cursor:pointer;
+}
+
+#athlense-cloud button:hover {
+  background:#1d4ed8;
+}
+</style>
+
+<script>
+(() => {
+  const API = "https://athlense-api.leotredrea20.workers.dev";
+
+  const status = document.getElementById("athlense-status");
+  const results = document.getElementById("ath-results");
+
+  async function api(path, options = {}) {
+    const response = await fetch(API + path, options);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Request failed");
+    }
+
+    return data;
+  }
+
+  async function checkConnection() {
+    try {
+      const data = await api("/api/health");
+      status.textContent = "Connected — " + data.status;
+    } catch (error) {
+      status.textContent = "Connection error: " + error.message;
+    }
+  }
+
+  document.getElementById("ath-sync").onclick = async () => {
+    const sport = document.getElementById("ath-sport").value;
+    const season = document.getElementById("ath-season").value.trim();
+
+    status.textContent = "Importing historical results...";
+    results.textContent = "";
+
+    try {
+      const data = await api("/api/sync", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({sport, season})
+      });
+
+      status.textContent = "Historical data sync complete.";
+      results.textContent = data.recordsSaved + " games imported.";
+
+    } catch (error) {
+      status.textContent = "Sync error: " + error.message;
+    }
+  };
+
+  document.getElementById("ath-predict").onclick = async () => {
+    const sport = document.getElementById("ath-sport").value;
+    const home = document.getElementById("ath-home").value.trim();
+    const away = document.getElementById("ath-away").value.trim();
+
+    status.textContent = "Calculating prediction...";
+    results.textContent = "";
+
+    try {
+      const data = await api("/api/predict", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({sport, home, away})
+      });
+
+      results.innerHTML = `
+        <h3>${data.home} vs ${data.away}</h3>
+        <p>${data.home}: <strong>${data.homeProbability}%</strong></p>
+        <p>${data.away}: <strong>${data.awayProbability}%</strong></p>
+        <p>Historical games analysed: ${data.gamesUsed}</p>
+        <p>Model: ${data.model}</p>
+        <small>${data.note}</small>
+      `;
+
+      status.textContent = "Prediction generated.";
+
+    } catch (error) {
+      status.textContent = "Prediction error: " + error.message;
+    }
+  };
+
+  checkConnection();
+})();
+</script>
 </body>
 </html>
