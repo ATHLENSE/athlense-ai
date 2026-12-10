@@ -3,105 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATHLENSE AI | Sports Intelligence</title>
+<title>ATHLENSE AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1120;color:#edf2ff;font-family:Arial,sans-serif}
-header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #243047}
-.logo{font-size:25px;font-weight:800;letter-spacing:2px}
-.logo span{color:#58a6ff}
-.tag{color:#8fa4c4;font-size:12px}
-main{max-width:1250px;margin:auto;padding:35px 5%}
-h1{font-size:32px;margin-bottom:8px}
-.sub{color:#91a0b9}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
-.card{background:#141f33;border:1px solid #263650;border-radius:13px;padding:20px}
-.card small{color:#92a4c2}
-.number{font-size:28px;font-weight:bold;margin-top:12px}
-.section{margin-top:35px}
-.section h2{font-size:20px}
-.panel{background:#141f33;border:1px solid #263650;border-radius:13px;padding:20px;margin-top:15px}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-button{background:#1d304c;color:#dceaff;border:1px solid #344b6b;padding:10px 16px;border-radius:8px;cursor:pointer}
-button.active{background:#2563a8;border-color:#58a6ff}
-table{width:100%;border-collapse:collapse;margin-top:12px}
-th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #293951}
-th{color:#91a6c8;font-size:12px}
-.muted{color:#92a4c2}
-footer{padding:30px 5%;text-align:center;color:#71819c;font-size:12px}
-input{background:#0b1425;color:white;border:1px solid #344b6b;padding:12px;border-radius:8px;width:100%;max-width:350px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}main{padding-top:25px}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}h1{font-size:25px}header{padding:18px 5%}}
+body{margin:0;background:#080d18;color:#eef3ff;font-family:Arial,sans-serif}
+header{padding:25px 7%;background:#101a2c;border-bottom:1px solid #26344c}
+h1{margin:0;font-size:27px;letter-spacing:3px}
+header p{color:#91a5c5;margin-bottom:0}
+main{padding:30px 7%;max-width:1300px;margin:auto}
+h2{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.card{background:#121e32;border:1px solid #263752;border-radius:12px;padding:20px}
+.label{color:#91a5c5;font-size:13px}
+.value{font-size:25px;font-weight:bold;margin-top:12px}
+section{margin-top:30px}
+input,select,button{padding:12px;border-radius:7px;border:1px solid #344761;background:#101a2c;color:white;margin:5px 4px 5px 0}
+button{background:#315ee8;cursor:pointer}
+button:hover{background:#4775ff}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #263752}
+th{color:#91a5c5}
+.notice{color:#a9bad5;font-size:13px;line-height:1.6}
+footer{padding:30px 7%;color:#7185a6}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">ATHLENSE<span> AI</span></div>
- <div class="tag">SPORTS INTELLIGENCE</div>
+<h1>ATHLENSE AI</h1>
+<p>Sports Research & Statistical Intelligence</p>
 </header>
 <main>
- <h1>Research Dashboard</h1>
- <p class="sub">Understand the data. Explore the game. Improve your forecasts.</p>
+<h2>Research Dashboard</h2>
+<div class="grid">
+<div class="card"><div class="label">SPORT</div><div class="value">NBA</div></div>
+<div class="card"><div class="label">RESEARCH MODE</div><div class="value">Active</div></div>
+<div class="card"><div class="label">DATA CONNECTION</div><div class="value">Demo</div></div>
+<div class="card"><div class="label">FORECASTS LOGGED</div><div class="value" id="count">0</div></div>
+</div>
 
- <div class="grid">
-  <div class="card"><small>SPORTS COVERAGE</small><div class="number">04</div><small>Initial categories</small></div>
-  <div class="card"><small>RESEARCH RECORDS</small><div class="number" id="records">00</div><small>Demo records</small></div>
-  <div class="card"><small>MODEL STATUS</small><div class="number">Demo</div><small>Awaiting real data</small></div>
-  <div class="card"><small>FORECAST TRACKING</small><div class="number">Ready</div><small>Accuracy tracking setup</small></div>
- </div>
+<section>
+<h2>Player Research</h2>
+<p class="notice">Enter statistics to create a research record. These figures are manually entered, not live data.</p>
+<input id="player" placeholder="Player name">
+<input id="team" placeholder="Team">
+<input id="points" type="number" placeholder="Points">
+<input id="rebounds" type="number" placeholder="Rebounds">
+<input id="assists" type="number" placeholder="Assists">
+<button onclick="addPlayer()">Add Research</button>
+<table>
+<thead><tr><th>Player</th><th>Team</th><th>Points</th><th>Rebounds</th><th>Assists</th></tr></thead>
+<tbody id="records"></tbody>
+</table>
+</section>
 
- <div class="section">
-  <h2>Explore sports</h2>
-  <div class="tabs">
-   <button class="active" onclick="showSport('All',this)">All</button>
-   <button onclick="showSport('Basketball',this)">Basketball</button>
-   <button onclick="showSport('AFL',this)">AFL</button>
-   <button onclick="showSport('Tennis',this)">Tennis</button>
-   <button onclick="showSport('Racing',this)">Racing</button>
-  </div>
- </div>
-
- <div class="section">
-  <h2>Research workspace</h2>
-  <div class="panel">
-   <input id="search" placeholder="Search a team, player or event..." oninput="filterRows()">
-   <table>
-    <thead><tr><th>SPORT</th><th>RESEARCH AREA</th><th>STATUS</th></tr></thead>
-    <tbody id="rows">
-     <tr data-sport="Basketball"><td>Basketball</td><td>Player statistics</td><td>Demo</td></tr>
-     <tr data-sport="AFL"><td>AFL</td><td>Team and player form</td><td>Demo</td></tr>
-     <tr data-sport="Tennis"><td>Tennis</td><td>Player performance</td><td>Demo</td></tr>
-     <tr data-sport="Racing"><td>Racing</td><td>Form and sectional times</td><td>Demo</td></tr>
-    </tbody>
-   </table>
-  </div>
- </div>
-
- <div class="section">
-  <h2>Forecast methodology</h2>
-  <div class="grid">
-   <div class="card"><small>01 — COLLECT</small><p>Gather reliable statistics and event information.</p></div>
-   <div class="card"><small>02 — ANALYSE</small><p>Compare form, matchups and relevant conditions.</p></div>
-   <div class="card"><small>03 — ESTIMATE</small><p>Produce probability estimates with uncertainty.</p></div>
-   <div class="card"><small>04 — REVIEW</small><p>Compare forecasts against actual results.</p></div>
-  </div>
- </div>
- <p class="muted">All displayed content is demonstration data. No live data feeds or validated forecasting model are connected yet.</p>
+<section>
+<h2>Forecast Tracking</h2>
+<p class="notice">Record research forecasts and compare them with actual results. This helps measure accuracy over time.</p>
+<input id="forecastName" placeholder="Player / team">
+<input id="forecast" placeholder="Forecast">
+<input id="actual" placeholder="Actual result">
+<button onclick="addForecast()">Log Result</button>
+<table>
+<thead><tr><th>Subject</th><th>Forecast</th><th>Actual</th><th>Outcome</th></tr></thead>
+<tbody id="forecastRecords"></tbody>
+</table>
+</section>
 </main>
-<footer>ATHLENSE AI · SPORTS RESEARCH & ANALYTICS</footer>
+<footer>ATHLENSE AI · Research prototype · No live data connection yet</footer>
 <script>
-function showSport(sport,button){
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- document.querySelectorAll('#rows tr').forEach(row=>{
-  row.style.display=(sport==='All'||row.dataset.sport===sport)?'':'none';
- });
+let count=0;
+function addPlayer(){
+const p=document.getElementById('player').value.trim();
+const t=document.getElementById('team').value.trim();
+const pts=document.getElementById('points').value;
+const r=document.getElementById('rebounds').value;
+const a=document.getElementById('assists').value;
+if(!p||!t||pts===""||r===""||a===""){alert("Complete all player fields.");return;}
+const row=document.createElement('tr');
+[p,t,pts,r,a].forEach(v=>{const cell=document.createElement('td');cell.textContent=v;row.appendChild(cell);});
+document.getElementById('records').appendChild(row);
+document.getElementById('player').value="";
+document.getElementById('team').value="";
+document.getElementById('points').value="";
+document.getElementById('rebounds').value="";
+document.getElementById('assists').value="";
 }
-function filterRows(){
- const term=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('#rows tr').forEach(row=>{
-  row.style.display=row.innerText.toLowerCase().includes(term)?'':'none';
- });
+function addForecast(){
+const n=document.getElementById('forecastName').value.trim();
+const f=document.getElementById('forecast').value.trim();
+const a=document.getElementById('actual').value.trim();
+if(!n||!f||!a){alert("Complete all forecast fields.");return;}
+const row=document.createElement('tr');
+[n,f,a,f===a?"Match":"Different"].forEach(v=>{const cell=document.createElement('td');cell.textContent=v;row.appendChild(cell);});
+document.getElementById('forecastRecords').appendChild(row);
+count++;
+document.getElementById('count').textContent=count;
+document.getElementById('forecastName').value="";
+document.getElementById('forecast').value="";
+document.getElementById('actual').value="";
 }
 </script>
 </body>
