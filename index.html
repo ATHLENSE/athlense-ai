@@ -1,434 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATHLENSE AI | Sports Intelligence</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071323"><title>ATHLENSE AI | Sports Intelligence</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#eef3ff;font-family:Arial,sans-serif}
-header{padding:25px 7%;background:#101a2c;border-bottom:1px solid #26344c}
-h1{margin:0;font-size:27px;letter-spacing:3px}
-header p{color:#91a5c5;margin-bottom:0}
-main{padding:30px 7%;max-width:1400px;margin:auto}
-h2{font-size:21px}
-h3{font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
-.card{background:#121e32;border:1px solid #263752;border-radius:12px;padding:20px}
-.label{color:#91a5c5;font-size:13px}
-.value{font-size:25px;font-weight:bold;margin-top:12px}
-section{margin-top:32px}
-input{padding:12px;border-radius:7px;border:1px solid #344761;background:#101a2c;color:white;margin:5px 4px 5px 0;max-width:100%}
-button{padding:12px;border-radius:7px;border:0;background:#315ee8;color:white;cursor:pointer;margin:5px 4px 5px 0}
-button:hover{background:#4775ff}
-button:disabled{opacity:.5;cursor:wait}
-.delete{background:#8b3040}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;margin-top:15px;min-width:540px}
-th,td{text-align:left;padding:13px;border-bottom:1px solid #263752}
-th{color:#91a5c5}
-.notice{color:#a9bad5;font-size:13px;line-height:1.6}
-.status{padding:12px;background:#121e32;border-radius:8px;color:#a9bad5;font-size:13px;margin-top:12px}
-.game{background:#121e32;border:1px solid #263752;border-radius:10px;padding:16px;margin:12px 0}
-.game-teams{display:flex;justify-content:space-between;gap:15px;align-items:center}
-.team{flex:1}
-.score{font-size:22px;font-weight:bold;text-align:center}
-.game-status{color:#91a5c5;font-size:12px;margin-top:10px}
-footer{padding:30px 7%;color:#7185a6}
-@media(max-width:600px){
- main{padding:22px 5%}
- header{padding:22px 5%}
- .game-teams{font-size:13px}
- .score{font-size:18px}
-}
-</style>
-</head>
-<body>
+:root{--bg:#071323;--side:#09182a;--panel:#0e1d31;--panel2:#132640;--line:#203750;--text:#edf4ff;--muted:#91a6c0;--blue:#65aaff;--green:#45d5a2;--gold:#e9bf70;--red:#ff7e89}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:235px 1fr;min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:20px}.brand{padding:5px 10px 18px;border-bottom:1px solid var(--line)}.brand b{font-size:22px;letter-spacing:2px}.brand small{display:block;color:var(--blue);font-size:10px;letter-spacing:3px;font-weight:bold}.navtitle{color:#617994;font-size:10px;letter-spacing:2px;font-weight:bold;padding:0 12px}nav{display:grid;gap:4px}.navbtn{border:0;background:transparent;color:var(--muted);padding:10px 12px;text-align:left;border-radius:8px}.navbtn:hover,.navbtn.active{background:var(--panel2);color:white}.navbtn.active{box-shadow:inset 3px 0 var(--blue)}.sidebar-note{margin-top:auto;border:1px solid var(--line);background:var(--panel);padding:13px;border-radius:10px;color:var(--muted);font-size:11px}
+main{padding:26px 30px 48px;max-width:1600px;width:100%;margin:auto;min-width:0}header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.eyebrow{color:var(--blue);font-size:10px;font-weight:bold;letter-spacing:2px}h1{font-size:26px;margin:3px 0}h2{font-size:16px;margin:0}h3{font-size:14px;margin:0}.topright{display:flex;gap:8px;align-items:center}.pill,.tag{font-size:10px;border:1px solid var(--line);padding:6px 10px;border-radius:30px;color:var(--muted)}.tag{background:#17304b;border:0;color:#b8d9ff;white-space:nowrap}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(115deg,#123354,#10213a 70%,#182a43);border:1px solid #294968;padding:23px;border-radius:15px;margin-bottom:16px}.hero h2{font-size:24px;margin:6px 0}.hero p{color:#b4c7dc;margin:0;max-width:700px}.hero-row{display:flex;justify-content:space-between;align-items:center;gap:15px}.grid{display:grid;gap:13px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0}.two{grid-template-columns:1.1fr .9fr}.six{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:12px;min-width:0}.statlabel{font-size:11px;color:var(--muted)}.statvalue{font-size:27px;font-weight:800;margin:4px 0}.small{font-size:11px;color:var(--muted)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:21px 0 11px}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:#071323;font-weight:800}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.danger{background:#48242c;color:#ffdce0}.btn.smallbtn{padding:7px 10px;font-size:11px}input,select,textarea{width:100%;background:#081729;border:1px solid var(--line);padding:10px;color:var(--text);border-radius:8px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue)}.field{display:grid;gap:5px}.field label{font-size:11px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.notice{background:#10253b;border:1px solid #294968;padding:11px;border-radius:8px;color:#b8cde3;font-size:12px;margin:11px 0}.warning{background:#2a2418;border-color:#62502c;color:#eddaa9}.list{display:grid;gap:8px}.event{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;background:#0a192b;border:1px solid var(--line);border-radius:9px}.event strong{display:block}.score{font-size:16px;font-weight:800;text-align:center}.eventmeta{font-size:10px;color:var(--muted);text-align:center}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:600}.tablewrap{overflow-x:auto}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.sporttile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;text-align:left;color:var(--text)}.sporttile:hover{border-color:var(--blue);background:var(--panel2)}.sporttile .emoji{font-size:24px}.sporttile b{display:block;margin:6px 0}.sporttile small{color:var(--muted)}.coverage{display:inline-flex;align-items:center;gap:5px;font-size:10px;border-radius:20px;padding:5px 8px;background:#172a3f;color:#c5d6e8}.coverage.good{color:#a8f1d7;background:#12372f}.coverage.partial{color:#f1d99c;background:#3a301d}.coverage.manual{color:#c4cbd6;background:#293342}.bar{height:7px;background:#20364f;border-radius:8px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue)}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;color:#60758e;font-size:10px}.hidden{display:none!important}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{padding:11px;border-right:0;border-bottom:1px solid var(--line);gap:9px}.brand{border:0;padding:4px 8px}.brand b{font-size:18px}.navtitle,.sidebar-note{display:none}nav{display:flex;overflow-x:auto}.navbtn{white-space:nowrap;font-size:12px;padding:9px}main{padding:18px 13px 38px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){header,.hero-row{align-items:flex-start;flex-direction:column}.two{grid-template-columns:1fr}.six{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr}h1{font-size:23px}}
+</style></head>
+<body><div class="app">
+<aside><div class="brand"><b>ATHLENSE</b><small>SPORTS INTELLIGENCE</small></div><div class="navtitle">MAIN MENU</div><nav>
+<button class="navbtn active" data-page="dashboard">▦ Dashboard</button><button class="navbtn" data-page="sports">◎ Sports centre</button><button class="navbtn" data-page="history">◫ Historical archive</button><button class="navbtn" data-page="fixtures">◷ Fixtures & results</button><button class="navbtn" data-page="research">⌕ Research library</button><button class="navbtn" data-page="compare">⇄ Comparisons</button><button class="navbtn" data-page="forecasts">⌁ Forecast tracker</button><button class="navbtn" data-page="assistant">✧ Analysis assistant</button><button class="navbtn" data-page="settings">⚙ Settings & data</button></nav>
+<div class="sidebar-note">ATHLENSE AI<br><br>Research the game. Understand the numbers. Learn from every result.</div></aside>
+<main><header><div><div class="eyebrow">ATHLENSE INTELLIGENCE PLATFORM</div><h1 id="pageTitle">Dashboard</h1></div><div class="topright"><span class="pill" id="feedStatus">Ready</span><span class="pill" id="today"></span></div></header>
 
-<header>
-<h1>ATHLENSE AI</h1>
-<p>Sports Research & Statistical Intelligence</p>
-</header>
+<section class="page active" id="dashboard"><div class="hero"><div class="hero-row"><div><div class="eyebrow">WELCOME TO YOUR SPORTS HQ</div><h2>See the game differently.</h2><p>Historical seasons, match results, player research, performance trends and transparent forecasting in one place.</p></div><button class="btn" onclick="show('history')">Explore history →</button></div></div>
+<div class="grid stats"><div class="card"><div class="statlabel">SPORTS COVERED</div><div class="statvalue">6</div><div class="small">One research workspace</div></div><div class="card"><div class="statlabel">HISTORICAL MATCHES</div><div class="statvalue" id="statHistory">0</div><div class="small">Cached in this browser</div></div><div class="card"><div class="statlabel">RESEARCH RECORDS</div><div class="statvalue" id="statRecords">0</div><div class="small">Your saved library</div></div><div class="card"><div class="statlabel">FORECASTS LOGGED</div><div class="statvalue" id="statForecasts">0</div><div class="small">Tracked over time</div></div></div>
+<div class="sectionhead"><h2>Sports centre</h2><button class="btn secondary smallbtn" onclick="show('sports')">View all</button></div><div class="grid six" id="dashboardSports"></div>
+<div class="grid two"><div class="card"><div class="sectionhead"><h2>Historical coverage</h2><button class="btn secondary smallbtn" onclick="show('history')">Open archive</button></div><div id="coverageSummary"></div></div><div class="card"><div class="sectionhead"><h2>Recent research</h2></div><div id="recentRecords"><div class="empty">Your saved records appear here.</div></div></div></div></section>
 
-<main>
-<h2>Research Dashboard</h2>
+<section class="page" id="sports"><div class="sectionhead"><h2>Choose your sport</h2></div><div class="grid six" id="sportsGrid"></div><div class="notice">Historical coverage varies by sport. Check the coverage label before interpreting any dataset.</div></section>
 
-<div class="grid">
-<div class="card">
-<div class="label">SPORT</div>
-<div class="value">NBA</div>
-</div>
-<div class="card">
-<div class="label">RESEARCH MODE</div>
-<div class="value">Active</div>
-</div>
-<div class="card">
-<div class="label">DATA SOURCE</div>
-<div class="value">ESPN</div>
-</div>
-<div class="card">
-<div class="label">RECORDS LOGGED</div>
-<div class="value" id="count">0</div>
-</div>
-</div>
+<section class="page" id="history"><div class="hero"><div class="eyebrow">HISTORICAL DATA LAB</div><h2>Five seasons. One archive.</h2><p>Fetch historical match records where a public source supports it. Import datasets for sports without a reliable free historical API.</p></div>
+<div class="card"><div class="formgrid"><div class="field"><label>SPORT</label><select id="historySport" onchange="updateHistoryHelp()"></select></div><div class="field"><label>SEASON</label><select id="historySeason"></select></div></div><div id="historyHelp" class="notice"></div><div class="actions"><button class="btn" id="fetchHistoryBtn" onclick="fetchHistory()">Fetch historical data</button><button class="btn secondary" onclick="exportHistory()">Export archive CSV</button><button class="btn secondary" onclick="$('historyFile').click()">Import CSV / JSON</button><input id="historyFile" class="hidden" type="file" accept=".csv,.json,application/json,text/csv" onchange="importHistory(event)"></div><div class="small" style="margin-top:10px">Large historical pulls can take time. Data is cached in this browser using IndexedDB when available. No live data is invented.</div></div>
+<div class="sectionhead"><h2>Coverage by sport</h2></div><div class="grid six" id="coverageCards"></div>
+<div class="sectionhead"><h2>Archive results</h2><span class="small" id="historyCount">0 records</span></div><div class="card tablewrap"><table><thead><tr><th>DATE</th><th>SPORT</th><th>SEASON</th><th>EVENT</th><th>HOME / PLAYER</th><th>AWAY / OPPONENT</th><th>SCORE / RESULT</th><th>SOURCE</th></tr></thead><tbody id="historyTable"></tbody></table><div id="historyEmpty" class="empty">Choose a sport and season, then fetch or import historical data.</div></div></section>
 
-<section>
-<h2>NBA Fixtures & Scores</h2>
-<p class="notice">
-Scoreboard data is retrieved from ESPN's publicly accessible feed.
-Scores and fixtures may not always be available.
-</p>
-<button id="refreshButton" onclick="loadNBA()">Refresh NBA Data</button>
-<div id="nbaStatus" class="status">Connecting to NBA data...</div>
-<div id="nbaGames"></div>
-</section>
+<section class="page" id="fixtures"><div class="sectionhead"><h2>Fixtures & results</h2><button class="btn" onclick="loadFixtures()">Refresh</button></div><div class="formgrid"><div class="field"><label>SPORT</label><select id="fixtureSport" onchange="loadFixtures()"></select></div><div class="field"><label>DATE</label><input type="date" id="fixtureDate" onchange="loadFixtures()"></div></div><div class="notice" id="fixtureNotice">Choose a sport and date.</div><div class="list" id="fixtureList"><div class="empty">Select a sport to begin.</div></div>
+<div class="sectionhead"><h2>Add a result manually</h2></div><div class="card"><div class="formgrid"><div class="field"><label>SPORT</label><select id="manualSport"></select></div><div class="field"><label>EVENT / MATCH</label><input id="eventName" placeholder="e.g. Adelaide vs Sydney"></div><div class="field"><label>RESULT / SCORE</label><input id="eventResult" placeholder="e.g. 92–84"></div><div class="field"><label>DATE</label><input id="eventDate" type="date"></div></div><div class="actions"><button class="btn" onclick="addEvent()">Save result</button></div></div></section>
 
-<section>
-<h2>Player Research</h2>
-<p class="notice">
-Enter player statistics for your research records. These figures are manually entered.
-</p>
+<section class="page" id="research"><div class="sectionhead"><h2>Research library</h2></div><div class="card"><p class="small">Save players, athletes, horses, teams or other competitors. Horse-racing records here are limited to historical sporting performance research.</p><div class="formgrid"><div class="field"><label>SPORT</label><select id="rSport"></select></div><div class="field"><label>NAME</label><input id="rName" placeholder="Player, horse or team"></div><div class="field"><label>TEAM / TRAINER / COUNTRY</label><input id="rTeam"></div><div class="field"><label>CATEGORY</label><select id="rCategory"><option>Player</option><option>Team</option><option>Horse</option><option>Jockey</option><option>Coach</option><option>Other</option></select></div><div class="field"><label>STATISTIC 1 NAME</label><input id="rLabel1" placeholder="e.g. Points per game"></div><div class="field"><label>STATISTIC 1 VALUE</label><input id="rValue1"></div><div class="field"><label>STATISTIC 2 NAME</label><input id="rLabel2" placeholder="e.g. Rebounds per game"></div><div class="field"><label>STATISTIC 2 VALUE</label><input id="rValue2"></div><div class="field"><label>SAMPLE SIZE</label><input id="rSample" type="number" min="0"></div><div class="field"><label>SOURCE</label><input id="rSource" placeholder="Official statistics / dataset"></div></div><div class="field" style="margin-top:11px"><label>NOTES</label><textarea id="rNotes" rows="3"></textarea></div><div class="actions"><button class="btn" onclick="saveResearch()">Save research</button><button class="btn secondary" onclick="clearResearch()">Clear</button></div></div><div class="sectionhead"><h2>Saved research</h2><span class="small" id="recordCount"></span></div><div class="card tablewrap"><table><thead><tr><th>NAME</th><th>SPORT</th><th>CATEGORY</th><th>TEAM / DETAILS</th><th>STAT 1</th><th>STAT 2</th><th>SAMPLE</th><th></th></tr></thead><tbody id="researchTable"></tbody></table><div id="researchEmpty" class="empty">No research saved yet.</div></div></section>
+<section class="page" id="compare"><div class="sectionhead"><h2>Compare research records</h2></div><div class="card"><div class="formgrid"><div class="field"><label>RECORD ONE</label><select id="compareA"></select></div><div class="field"><label>RECORD TWO</label><select id="compareB"></select></div></div><div class="actions"><button class="btn" onclick="compareRecords()">Compare</button></div><div id="compareOutput" style="margin-top:15px"><div class="empty">Save two records to compare them.</div></div></div></section>
 
-<input id="player" placeholder="Player name">
-<input id="team" placeholder="Team">
-<input id="points" type="number" min="0" placeholder="Points">
-<input id="rebounds" type="number" min="0" placeholder="Rebounds">
-<input id="assists" type="number" min="0" placeholder="Assists">
-<button onclick="addPlayer()">Add Research</button>
+<section class="page" id="forecasts"><div class="sectionhead"><h2>Forecast tracker</h2></div><div class="notice">Educational statistical forecasting only. This tool records forecasts and compares them with actual results; it does not provide wagering recommendations.</div><div class="grid two"><div class="card"><h3>Record a forecast</h3><div class="formgrid" style="margin-top:11px"><div class="field"><label>SPORT</label><select id="fSport"></select></div><div class="field"><label>SUBJECT / EVENT</label><input id="fSubject"></div><div class="field"><label>METRIC</label><input id="fMetric"></div><div class="field"><label>FORECAST VALUE</label><input id="fPredicted" type="number" step=".1"></div><div class="field"><label>EVENT DATE</label><input id="fDate" type="date"></div></div><div class="actions"><button class="btn" onclick="saveForecast()">Save forecast</button></div></div><div class="card"><h3>Forecast performance</h3><div class="statvalue" id="avgError">—</div><div class="small">Average absolute error. Lower is better.</div><div id="forecastStats" style="margin-top:13px"></div></div></div><div class="sectionhead"><h2>Forecast history</h2></div><div class="card tablewrap"><table><thead><tr><th>SPORT</th><th>SUBJECT</th><th>METRIC</th><th>FORECAST</th><th>ACTUAL</th><th>ERROR</th><th>STATUS</th><th></th></tr></thead><tbody id="forecastTable"></tbody></table><div id="forecastEmpty" class="empty">No forecasts recorded.</div></div></section>
 
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Player</th>
-<th>Team</th>
-<th>Points</th>
-<th>Rebounds</th>
-<th>Assists</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody id="records"></tbody>
-</table>
-</div>
-</section>
+<section class="page" id="assistant"><div class="hero"><div class="eyebrow">RESEARCH SUPPORT</div><h2>Understand your data.</h2><p>Generate transparent summaries from records stored in your research library and historical archive.</p></div><div class="card"><div class="field"><label>CHOOSE A RESEARCH RECORD</label><select id="aiRecord"></select></div><div class="actions"><button class="btn" onclick="analyseRecord()">Analyse record</button><button class="btn secondary" onclick="summariseLibrary()">Summarise my library</button></div><div id="aiOutput" class="notice" style="margin-top:16px">Choose a record to generate a statistical summary.</div></div><div class="notice warning">This built-in assistant performs simple calculations on saved data. It is not a connected cloud AI model and cannot independently verify current news, injuries or line-ups. A secure AI connection requires a backend.</div></section>
 
-<section>
-<h2>Forecast Tracking</h2>
-<p class="notice">
-Record a numerical sports forecast and compare it with the actual result.
-The absolute error helps measure forecasting accuracy.
-</p>
-
-<input id="forecastName" placeholder="Player / team">
-<input id="forecast" type="number" placeholder="Forecast value">
-<input id="actual" type="number" placeholder="Actual value">
-<button onclick="addForecast()">Log Result</button>
-
-<div class="grid">
-<div class="card">
-<div class="label">FORECASTS RECORDED</div>
-<div class="value" id="forecastCount">0</div>
-</div>
-<div class="card">
-<div class="label">AVERAGE ABSOLUTE ERROR</div>
-<div class="value" id="averageError">—</div>
-</div>
-</div>
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Subject</th>
-<th>Forecast</th>
-<th>Actual</th>
-<th>Absolute Error</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody id="forecastRecords"></tbody>
-</table>
-</div>
-</section>
-
-<div id="saveStatus" class="status">
-Your research records are stored in this browser.
-</div>
-</main>
-
-<footer>
-ATHLENSE AI · Research prototype · NBA scoreboard connection
-</footer>
+<section class="page" id="settings"><div class="sectionhead"><h2>Settings & data management</h2></div><div class="grid two"><div class="card"><h3>Data storage</h3><p class="small">Research and forecasts are saved in this browser. Historical archive records use IndexedDB where supported. Nothing automatically syncs between devices.</p><div class="actions"><button class="btn secondary" onclick="exportBackup()">Export backup</button><button class="btn secondary" onclick="$('backupFile').click()">Import backup</button><input id="backupFile" class="hidden" type="file" accept="application/json" onchange="importBackup(event)"></div></div><div class="card"><h3>Provider status</h3><div id="providerStatus" class="notice">No providers checked yet.</div><p class="small">A provider can change its API, rate limits or availability. Check source labels and dates before relying on any dataset.</p></div></div><div class="card" style="margin-top:14px"><h3>Privacy and security</h3><p class="small">GitHub Pages websites are public. This version does not have secure private accounts. Never put passwords, personal secrets or API keys in this HTML file. Private access and cross-device syncing need a secure backend and authentication.</p><div class="notice warning">Free historical data does not mean complete historical data. Each dataset has its own coverage and licence.</div><button class="btn danger" onclick="deleteEverything()">Delete all local data</button></div></section>
+<footer>ATHLENSE AI · Independent sports research platform · Verify data with original providers · No guaranteed forecasts · Historical horse-racing records are for sporting research, not wagering.</footer>
+</main></div>
 
 <script>
-let players = [];
-let forecasts = [];
-
-const NBA_URL =
-"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard";
-
-function saveData(){
-  try{
-    localStorage.setItem("athlensePlayersV2",JSON.stringify(players));
-    localStorage.setItem("athlenseForecastsV2",JSON.stringify(forecasts));
-    document.getElementById("saveStatus").textContent =
-      "Saved successfully in this browser.";
-  }catch(error){
-    document.getElementById("saveStatus").textContent =
-      "Unable to save. Check browser storage settings.";
-  }
-}
-
-// Supports records from the earlier dashboard version.
-function migrateOldData(key,type){
-  try{
-    const old = localStorage.getItem(key);
-    if(!old)return [];
-    const template=document.createElement("template");
-    template.innerHTML=old;
-    return Array.from(template.content.querySelectorAll("tr"))
-      .map(row=>{
-        const cells=Array.from(row.cells).map(c=>c.textContent.trim());
-        if(type==="players" && cells.length>=5){
-          return {
-            name:cells[0],team:cells[1],
-            points:cells[2],rebounds:cells[3],assists:cells[4]
-          };
-        }
-        if(type==="forecasts" && cells.length>=3){
-          const forecast=Number(cells[1]);
-          const actual=Number(cells[2]);
-          if(!Number.isFinite(forecast)||!Number.isFinite(actual))return null;
-          return {name:cells[0],forecast,actual};
-        }
-        return null;
-      }).filter(Boolean);
-  }catch(error){
-    return [];
-  }
-}
-
-function loadData(){
-  try{
-    const savedPlayers=localStorage.getItem("athlensePlayersV2");
-    const savedForecasts=localStorage.getItem("athlenseForecastsV2");
-
-    players=savedPlayers ? JSON.parse(savedPlayers) :
-      migrateOldData("athlensePlayers","players");
-
-    forecasts=savedForecasts ? JSON.parse(savedForecasts) :
-      migrateOldData("athlenseForecasts","forecasts");
-
-    if(!Array.isArray(players))players=[];
-    if(!Array.isArray(forecasts))forecasts=[];
-  }catch(error){
-    players=[];
-    forecasts=[];
-  }
-  render();
-  saveData();
-}
-
-function addCell(row,value){
-  const cell=document.createElement("td");
-  cell.textContent=value;
-  row.appendChild(cell);
-}
-
-function render(){
-  const playerBody=document.getElementById("records");
-  const forecastBody=document.getElementById("forecastRecords");
-
-  playerBody.replaceChildren();
-  forecastBody.replaceChildren();
-
-  players.forEach((p,index)=>{
-    const row=document.createElement("tr");
-    [p.name,p.team,p.points,p.rebounds,p.assists]
-      .forEach(value=>addCell(row,value));
-
-    const action=document.createElement("td");
-    const btn=document.createElement("button");
-    btn.className="delete";
-    btn.textContent="Delete";
-    btn.onclick=()=>deletePlayer(index);
-    action.appendChild(btn);
-    row.appendChild(action);
-    playerBody.appendChild(row);
-  });
-
-  forecasts.forEach((f,index)=>{
-    const row=document.createElement("tr");
-    const error=Math.abs(Number(f.forecast)-Number(f.actual));
-    [f.name,f.forecast,f.actual,error.toFixed(1)]
-      .forEach(value=>addCell(row,value));
-
-    const action=document.createElement("td");
-    const btn=document.createElement("button");
-    btn.className="delete";
-    btn.textContent="Delete";
-    btn.onclick=()=>deleteForecast(index);
-    action.appendChild(btn);
-    row.appendChild(action);
-    forecastBody.appendChild(row);
-  });
-
-  document.getElementById("count").textContent=players.length;
-  document.getElementById("forecastCount").textContent=forecasts.length;
-
-  if(forecasts.length){
-    const average=forecasts.reduce((sum,f)=>
-      sum+Math.abs(Number(f.forecast)-Number(f.actual)),0)/forecasts.length;
-    document.getElementById("averageError").textContent=average.toFixed(1);
+const SPORTS=[
+{id:"nba",name:"NBA",icon:"🏀",coverage:"partial",source:"ESPN public scoreboard",help:"Historical game scores can be requested by date range from ESPN's public scoreboard. Detailed player box scores may be incomplete; this is not a complete official NBA archive.",seasons:["2021-22","2022-23","2023-24","2024-25","2025-26"]},
+{id:"afl",name:"AFL",icon:"🏉",coverage:"good",source:"Squiggle API",help:"Squiggle provides historical AFL games, scores, fixtures and ladders by calendar year. It does not provide advanced Champion Data player statistics.",seasons:["2022","2023","2024","2025","2026"]},
+{id:"soccer",name:"Soccer",icon:"⚽",coverage:"partial",source:"ESPN public scoreboard",help:"The initial connector covers the English Premier League calendar window. Other leagues and full player statistics require additional sources.",seasons:["2021-22","2022-23","2023-24","2024-25","2025-26"]},
+{id:"cricket",name:"Cricket",icon:"🏏",coverage:"manual",source:"CSV / JSON import",help:"Free ball-by-ball historical datasets can be imported. This version does not pretend to have a complete live cricket API. Use datasets whose licence permits your use.",seasons:["2022","2023","2024","2025","2026"]},
+{id:"nbl",name:"NBL",icon:"🏀",coverage:"partial",source:"ESPN public scoreboard",help:"An ESPN public scoreboard connector is attempted for NBL. Historical coverage and season dates must be verified; detailed player statistics may be missing.",seasons:["2021-22","2022-23","2023-24","2024-25","2025-26"]},
+{id:"racing",name:"Horse racing",icon:"🏇",coverage:"manual",source:"CSV / JSON import",help:"Import historical race-result and performance datasets. No odds, betting markets or wagering tools are included. A reliable, comprehensive free results API is not assumed.",seasons:["2022","2023","2024","2025","2026"]}
+];
+const $=id=>document.getElementById(id), STORE={research:"athlenseResearchV4",forecasts:"athlenseForecastsV4",events:"athlenseEventsV4"};
+function read(k){try{const x=JSON.parse(localStorage.getItem(k));return Array.isArray(x)?x:[]}catch{return[]}}
+let research=read(STORE.research),forecasts=read(STORE.forecasts),manualEvents=read(STORE.events),historyRows=[],db=null;
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function val(id){return $(id).value.trim()}function num(id){return $(id).value===""?null:Number($(id).value)}
+function fmt(v){return v===null||v===undefined||v===""?"—":Number(v).toFixed(1).replace(/\.0$/,"")}
+function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}
+function sport(id){return SPORTS.find(s=>s.id===id)||SPORTS[0]}
+function save(){localStorage.setItem(STORE.research,JSON.stringify(research));localStorage.setItem(STORE.forecasts,JSON.stringify(forecasts));localStorage.setItem(STORE.events,JSON.stringify(manualEvents))}
+function dateToday(){const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+$("today").textContent=new Date().toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+function fillSports(id){$(id).innerHTML=SPORTS.map(s=>`<option value="${s.id}">${s.icon} ${s.name}</option>`).join("")}
+["historySport","fixtureSport","manualSport","rSport","fSport"].forEach(fillSports);
+function initSeasons(){const s=sport($("historySport").value);$("historySeason").innerHTML=s.seasons.map(y=>`<option>${y}</option>`).join("");updateHistoryHelp()}
+function coverageBadge(s){return `<span class="coverage ${s.coverage}">${s.coverage==="good"?"Good public match coverage":s.coverage==="partial"?"Partial / verify":"Import required"}</span>`}
+function tiles(){return SPORTS.map(s=>`<button class="sporttile" onclick="openSport('${s.id}')"><span class="emoji">${s.icon}</span><b>${s.name}</b><small>${s.source}</small><br><br>${coverageBadge(s)}</button>`).join("")}
+$("sportsGrid").innerHTML=tiles();$("dashboardSports").innerHTML=tiles();
+function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));const titles={dashboard:"Dashboard",sports:"Sports centre",history:"Historical archive",fixtures:"Fixtures & results",research:"Research library",compare:"Comparisons",forecasts:"Forecast tracker",assistant:"Analysis assistant",settings:"Settings & data"};$("pageTitle").textContent=titles[id]||"ATHLENSE";if(id==="research")renderResearch();if(id==="compare")fillCompare();if(id==="forecasts")renderForecasts();if(id==="assistant")fillAI();if(id==="history")renderHistory()}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>show(b.dataset.page)));
+function openSport(id){$("historySport").value=id;initSeasons();show("history")}
+function updateHistoryHelp(){const s=sport($("historySport").value);$("historyHelp").innerHTML=`<strong>${s.name} · ${s.source}</strong><br>${s.help}<br><br>${coverageBadge(s)}`}
+function coverageRender(){$("coverageCards").innerHTML=SPORTS.map(s=>`<div class="card"><strong>${s.icon} ${s.name}</strong><div style="margin:8px 0">${coverageBadge(s)}</div><div class="small">${safe(s.source)}</div></div>`).join("");$("coverageSummary").innerHTML=SPORTS.map(s=>`<div class="row"><span>${s.icon} ${s.name}</span>${coverageBadge(s)}</div>`).join("")}
+function openDB(){return new Promise((resolve,reject)=>{if(!("indexedDB"in window)){resolve(null);return}const req=indexedDB.open("ATHLENSE_HISTORY_DB",1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains("matches"))d.createObjectStore("matches",{keyPath:"id"})};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>resolve(null)})}
+function dbGetAll(){return new Promise(resolve=>{if(!db){resolve([]);return}const r=db.transaction("matches","readonly").objectStore("matches").getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>resolve([])})}
+function dbPutMany(rows){return new Promise(resolve=>{if(!db){resolve(false);return}const tx=db.transaction("matches","readwrite"),st=tx.objectStore("matches");rows.forEach(x=>st.put(x));tx.oncomplete=()=>resolve(true);tx.onerror=()=>resolve(false)})}
+function dbClear(){return new Promise(resolve=>{if(!db){resolve();return}const tx=db.transaction("matches","readwrite");tx.objectStore("matches").clear();tx.oncomplete=resolve;tx.onerror=resolve})}
+function seasonDates(sid,season){if(sid==="nba"||sid==="nbl"||sid==="soccer"){let [a,b]=season.split("-").map(Number);let start,end;if(sid==="soccer"){start=`${a}0801`;end=`${b}0630`}else{start=`${a}0901`;end=`${b}0630`}return[start,end]}return null}
+async function fetchJSON(url){const r=await fetch(url);if(!r.ok)throw Error("HTTP "+r.status);return r.json()}
+async function fetchHistory(){
+ const s=sport($("historySport").value),season=$("historySeason").value,btn=$("fetchHistoryBtn");btn.disabled=true;btn.textContent="Fetching…";$("historyHelp").innerHTML=`Fetching ${s.name} ${season}. Please wait…`;
+ let rows=[];
+ try{
+  if(s.id==="afl"){
+   const y=season;const data=await fetchJSON(`https://api.squiggle.com.au/?q=games;year=${encodeURIComponent(y)}`);
+   rows=(data.games||[]).map(g=>({id:`afl-${g.id}`,sport:"afl",season:y,date:g.date||"",event:`${g.hteam||"Home"} vs ${g.ateam||"Away"}`,home:g.hteam||"",away:g.ateam||"",score:`${g.hscore??"—"} - ${g.ascore??"—"}`,source:"Squiggle API",status:g.complete===100?"Final":"Scheduled"}));
+  }else if(["nba","soccer","nbl"].includes(s.id)){
+   const [start,end]=seasonDates(s.id,season);const path=s.id==="nba"?"basketball/nba":s.id==="nbl"?"basketball/nbl":"soccer/eng.1";
+   const data=await fetchJSON(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard?dates=${start}-${end}&limit=1000`);
+   rows=(data.events||[]).map(e=>{const c=e.competitions?.[0]?.competitors||[];const h=c.find(x=>x.homeAway==="home")||c[0]||{},a=c.find(x=>x.homeAway==="away")||c[1]||{};return{id:`${s.id}-${e.id}`,sport:s.id,season,date:(e.date||"").slice(0,10),event:e.name||`${h.team?.displayName||"Home"} vs ${a.team?.displayName||"Away"}`,home:h.team?.displayName||"",away:a.team?.displayName||"",score:`${h.score??"—"} - ${a.score??"—"}`,source:"ESPN public scoreboard",status:e.status?.type?.description||"Unknown"}})
   }else{
-    document.getElementById("averageError").textContent="—";
+   throw Error(s.id==="cricket"?"Cricket historical data is import-based in this free-first version.":"Horse-racing historical data is import-based in this free-first version.");
   }
+  if(!rows.length)throw Error("The source returned no records for this season. Try another season or import a dataset.");
+  await dbPutMany(rows);historyRows=await dbGetAll();$("historyHelp").innerHTML=`<strong>Import successful:</strong> ${rows.length} ${s.name} records retrieved for ${season}. Source: ${safe(s.source)}. Check coverage and season completeness before analysis.`;
+  $("providerStatus").textContent=`Last successful historical fetch: ${s.name} ${season} · ${rows.length} events.`;$("feedStatus").textContent="Historical data loaded";
+ }catch(e){$("historyHelp").innerHTML=`<strong>Not connected:</strong> ${safe(e.message)}<br>Nothing has been fabricated. You can try another season or import a CSV / JSON file.`;$("providerStatus").textContent=`${s.name}: ${e.message}`;$("feedStatus").textContent="Feed unavailable";}
+ finally{btn.disabled=false;btn.textContent="Fetch historical data";renderHistory()}
+ 
+async function importHistory(ev){
+ const file=ev.target.files?.[0];if(!file)return;try{const txt=await file.text();let raw;if(file.name.toLowerCase().endsWith(".json")){raw=JSON.parse(txt);if(!Array.isArray(raw))raw=raw.matches||raw.games||raw.results||[]}else raw=parseCSV(txt);
+ const sid=$("historySport").value,season=$("historySeason").value;
+ const rows=raw.map((r,i)=>{const get=(...keys)=>{for(const k of keys){const found=Object.keys(r).find(x=>x.toLowerCase()===k.toLowerCase());if(found)return r[found]}return""};return{id:`import-${sid}-${uid()}-${i}`,sport:sid,season,date:String(get("date","match_date","event_date","start_date")||"").slice(0,10),event:get("event","match","match_name","race","name")||"Imported event",home:get("home","home_team","player","horse")||"",away:get("away","away_team","opponent","jockey")||"",score:get("score","result","final_score","runs")||"",source:`Imported: ${file.name}`,status:"Imported"}});
+ if(!rows.length)throw Error("No data rows found");await dbPutMany(rows);historyRows=await dbGetAll();$("historyHelp").innerHTML=`Imported ${rows.length} rows from ${safe(file.name)}. Please verify column mapping and source licence.`;renderHistory();
+ }catch(e){alert("Import failed: "+e.message)}finally{ev.target.value=""}
 }
-
-function addPlayer(){
-  const name=document.getElementById("player").value.trim();
-  const team=document.getElementById("team").value.trim();
-  const points=document.getElementById("points").value;
-  const rebounds=document.getElementById("rebounds").value;
-  const assists=document.getElementById("assists").value;
-
-  if(!name||!team||points===""||rebounds===""||assists===""){
-    alert("Complete all player fields.");
-    return;
-  }
-
-  players.push({name,team,points,rebounds,assists});
-  saveData();
-  render();
-
-  ["player","team","points","rebounds","assists"].forEach(id=>{
-    document.getElementById(id).value="";
-  });
-}
-
-function addForecast(){
-  const name=document.getElementById("forecastName").value.trim();
-  const forecast=document.getElementById("forecast").value;
-  const actual=document.getElementById("actual").value;
-
-  if(!name||forecast===""||actual===""){
-    alert("Complete all forecast fields.");
-    return;
-  }
-
-  forecasts.push({
-    name,
-    forecast:Number(forecast),
-    actual:Number(actual)
-  });
-
-  saveData();
-  render();
-
-  ["forecastName","forecast","actual"].forEach(id=>{
-    document.getElementById(id).value="";
-  });
-}
-
-function deletePlayer(index){
-  players.splice(index,1);
-  saveData();
-  render();
-}
-
-function deleteForecast(index){
-  forecasts.splice(index,1);
-  saveData();
-  render();
-}
-
-// NBA scoreboard connection
-async function loadNBA(){
-  const status=document.getElementById("nbaStatus");
-  const games=document.getElementById("nbaGames");
-  const button=document.getElementById("refreshButton");
-
-  status.textContent="Loading NBA scoreboard...";
-  button.disabled=true;
-
-  try{
-    const response=await fetch(NBA_URL,{
-      headers:{"Accept":"application/json"}
-    });
-
-    if(!response.ok){
-      throw new Error("Data provider returned HTTP "+response.status);
-    }
-
-    const data=await response.json();
-    const events=data.events||[];
-
-    games.replaceChildren();
-
-    if(events.length===0){
-      status.textContent="No games are currently listed in this scoreboard response.";
-      return;
-    }
-
-    events.forEach(event=>{
-      const competition=event.competitions?.[0];
-      const competitors=competition?.competitors||[];
-
-      const away=competitors.find(t=>t.homeAway==="away");
-      const home=competitors.find(t=>t.homeAway==="home");
-
-      if(!away||!home)return;
-
-      const card=document.createElement("div");
-      card.className="game";
-
-      const teams=document.createElement("div");
-      teams.className="game-teams";
-
-      const awayName=document.createElement("div");
-      awayName.className="team";
-      awayName.textContent=away.team?.displayName||"Away team";
-
-      const score=document.createElement("div");
-      score.className="score";
-      score.textContent=(away.score??"—")+" : "+(home.score??"—");
-
-      const homeName=document.createElement("div");
-      homeName.className="team";
-      homeName.style.textAlign="right";
-      homeName.textContent=home.team?.displayName||"Home team";
-
-      teams.append(awayName,score,homeName);
-
-      const gameStatus=document.createElement("div");
-      gameStatus.className="game-status";
-      gameStatus.textContent=
-        event.status?.type?.detail||
-        event.status?.type?.shortDetail||
-        "Status unavailable";
-
-      card.append(teams,gameStatus);
-      games.appendChild(card);
-    });
-
-    status.textContent=
-      "Successfully retrieved "+events.length+
-      " listed NBA game(s). Last refreshed: "+
-      new Date().toLocaleString();
-
-  }catch(error){
-    status.textContent=
-      "NBA data could not be loaded. Check your connection and try again. "+
-      error.message;
-  }finally{
-    button.disabled=false;
-  }
-}
-
-// Load saved research and then request the scoreboard.
-loadData();
-loadNBA();
-</script>
-</body>
-</html>
+function parseCSV(text){const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim());if(lines.length<2)return[];function parse(line){let out=[],cur="",q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'){cur+='"';i++}else if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out}const headers=parse(lines.shift()).map(x=>x.trim());return lines.map(l=>{const vals=parse(l),o={};headers.forEach((h,i)=>o[h]=vals[i]??"");return o})}
+async function renderHistory(){historyRows=await dbGetAll();const s=$("historySport")?.value,season=$("historySeason")?.value;let rows=historyRows.filter(r=>(!s||r.sport===s)&&(!season||r.season===season));$("historyCount").textContent=`${rows.length} records shown · ${historyRows.length} stored total`;$("historyTable").innerHTML=rows.slice(0,500).map(r=>`<tr><td>${safe(r.date||"—")}</td><td>${sport(r.sport).name}</td><td>${safe(r.season||"—")}</td><td>${safe(r.event)}</td><td>${safe(r.home||"—")}</td><td>${safe(r.away||"—")}</td><td>${safe(r.score||"—")}</td><td>${safe(r.source||"—")}</td></tr>`).join("");$("historyEmpty").classList.toggle("hidden",rows.length>0);$("statHistory").textContent=historyRows.length}
+function exportHistory(){dbGetAll().then(rows=>{if(!rows.length){alert("No historical data to export yet.");return}download("athlense-history.json",JSON.stringify(rows,null,2),"application/json")})}
+function download(name,data,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+async function loadFixtures(){const s=sport($("fixtureSport").value),date=$("fixtureDate").value||dateToday();$("fixtureList").innerHTML='<div class="empty">Loading…</div>';if(s.id==="afl"){try{const d=await fetchJSON(`https://api.squiggle.com.au/?q=games;year=${date.slice(0,4)}`);const matches=(d.games||[]).filter(g=>(g.date||"").slice(0,10)===date);renderEvents(matches.map(g=>({name:`${g.hteam} vs ${g.ateam}`,score:`${g.hscore??"—"} - ${g.ascore??"—"}`,status:g.complete===100?"Final":"Scheduled"})));$("fixtureNotice").textContent="AFL results from Squiggle."}catch(e){renderEvents([]);$("fixtureNotice").textContent=e.message}return}
+ if(!s.id||!["nba","soccer","nbl"].includes(s.id)){renderEvents(manualEvents.filter(e=>e.sport===s.id&&e.date===date));$("fixtureNotice").textContent="No automatic feed connected for this sport. Manual results and historical imports are available.";return}
+ try{const path=s.id==="nba"?"basketball/nba":s.id==="nbl"?"basketball/nbl":"soccer/eng.1";const d=await fetchJSON(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard?dates=${date.replaceAll("-","")}`);renderEvents((d.events||[]).map(e=>({name:e.name,score:(e.competitions?.[0]?.competitors||[]).map(c=>c.score??"—").join(" - "),status:e.status?.type?.shortDetail||"Scheduled"})));$("fixtureNotice").textContent=`${s.name} data returned from ESPN public scoreboard.`}catch(e){renderEvents([]);$("fixtureNotice").textContent="Feed unavailable: "+e.message}}
+function renderEvents(events){const manual=manualEvents.filter(e=>e.sport===$("fixtureSport").value&&e.date===$("fixtureDate").value).map(e=>({name:e.name,score:e.result,status:"Manually saved"}));const all=[...events,...manual];$("fixtureList").innerHTML=all.length?all.map(e=>`<div class="event"><strong>${safe(e.name)}</strong><div><div class="score">${safe(e.score||"—")}</div><div class="eventmeta">${safe(e.status||"")}</div></div></div>`).join(""):'<div class="empty">No records for this date.</div>'}
+function addEvent(){const name=val("eventName"),result=val("eventResult");if(!name||!result){alert("Enter the event and result.");return}manualEvents.unshift({sport:val("manualSport"),name,result,date:val("eventDate")});save();$("eventName").value="";$("eventResult").value="";loadFixtures()}
+function saveResearch(){const name=val("rName");if(!name){alert("Enter a name.");return}research.unshift({id:uid(),sport:val("rSport"),name,team:val("rTeam"),category:val("rCategory"),label1:val("rLabel1"),value1:val("rValue1"),label2:val("rLabel2"),value2:val("rValue2"),sample:val("rSample"),source:val("rSource"),notes:val("rNotes")});save();clearResearch();renderResearch();updateDashboard()}
+function clearResearch(){["rName","rTeam","rLabel1","rValue1","rLabel2","rValue2","rSample","rSource","rNotes"].forEach(x=>$(x).value="")}
+function renderResearch(){$("researchTable").innerHTML=research.map(r=>`<tr><td><b>${safe(r.name)}</b></td><td>${sport(r.sport).name}</td><td>${safe(r.category)}</td><td>${safe(r.team||"—")}</td><td>${safe(r.label1||"—")}: ${safe(r.value1||"—")}</td><td>${safe(r.label2||"—")}: ${safe(r.value2||"—")}</td><td>${safe(r.sample||"—")}</td><td><button class="btn danger smallbtn" onclick="deleteResearch('${r.id}')">Delete</button></td></tr>`).join("");$("researchEmpty").classList.toggle("hidden",research.length>0);$("recordCount").textContent=research.length+" records";$("recentRecords").innerHTML=research.slice(0,5).map(r=>`<div class="row"><div><b>${safe(r.name)}</b><div class="small">${sport(r.sport).name}</div></div><span class="tag">${safe(r.value1||"Saved")}</span></div>`).join("")||'<div class="empty">No saved research.</div>'}
+function deleteResearch(id){if(!confirm("Delete this record?"))return;research=research.filter(r=>r.id!==id);save();renderResearch();updateDashboard();fillCompare()}
+function fillCompare(){$("compareA").innerHTML=research.map(r=>`<option value="${r.id}">${safe(r.name)} · ${sport(r.sport).name}</option>`).join("");$("compareB").innerHTML=$("compareA").innerHTML;$("aiRecord").innerHTML=$("compareA").innerHTML}
+function compareRecords(){const a=research.find(x=>x.id===$("compareA").value),b=research.find(x=>x.id===$("compareB").value);if(!a||!b||a.id===b.id){$("compareOutput").innerHTML='<div class="empty">Choose two different records.</div>';return}const fields=[["Metric 1",a.label1,a.value1,b.label1,b.value1],["Metric 2",a.label2,a.value2,b.label2,b.value2]];$("compareOutput").innerHTML=`<div class="grid two"><div class="card"><b>${safe(a.name)}</b></div><div class="card"><b>${safe(b.name)}</b></div></div>`+fields.map(m=>{let x=Number(m[2]),y=Number(m[4]),ok=m[2]!==""&&m[4]!==""&&Number.isFinite(x)&&Number.isFinite(y),max=Math.max(Math.abs(x),Math.abs(y),1);return `<p><b>${safe(m[1]||m[3]||m[0])}</b></p>${ok?`<div class="row">${safe(a.name)} <b>${safe(m[2])}</b></div><div class="bar"><span style="width:${Math.abs(x)/max*100}%"></span></div><div class="row">${safe(b.name)} <b>${safe(m[4])}</b></div><div class="bar"><span style="width:${Math.abs(y)/max*100}%;background:var(--green)"></span></div>`:'<p class="small">Comparable values missing.</p>'}`}).join("")+'<p class="small">Check that both records use the same metric and sample period.</p>'}
+function saveForecast(){const subject=val("fSubject"),metric=val("fMetric"),pred=num("fPredicted");if(!subject||!metric||pred===null||!Number.isFinite(pred)){alert("Enter subject, metric and forecast.");return}forecasts.unshift({id:uid(),sport:val("fSport"),subject,metric,predicted:pred,actual:null,date:val("fDate")});save();renderForecasts();updateDashboard();["fSubject","fMetric","fPredicted"].forEach(x=>$(x).value="")}
+function addActual(id){const f=forecasts.find(x=>x.id===id),v=prompt("Enter actual numeric result:");if(!f||v===null||v.trim()===""||!Number.isFinite(Number(v)))return;f.actual=Number(v);save();renderForecasts();updateDashboard()}
+function deleteForecast(id){if(!confirm("Delete forecast?"))return;forecasts=forecasts.filter(f=>f.id!==id);save();renderForecasts();updateDashboard()}
+function renderForecasts(){const done=forecasts.filter(f=>f.actual!==null&&f.actual!==undefined),avg=done.length?done.reduce((a,f)=>a+Math.abs(f.predicted-f.actual),0)/done.length:null;$("avgError").textContent=avg===null?"—":fmt(avg);$("forecastStats").innerHTML=`<div class="row">Total logged <b>${forecasts.length}</b></div><div class="row">Completed <b>${done.length}</b></div><div class="row">Pending <b>${forecasts.length-done.length}</b></div>`;$("forecastTable").innerHTML=forecasts.map(f=>{const d=f.actual!==null&&f.actual!==undefined;return `<tr><td>${sport(f.sport).name}</td><td>${safe(f.subject)}</td><td>${safe(f.metric)}</td><td>${fmt(f.predicted)}</td><td>${d?fmt(f.actual):"—"}</td><td>${d?fmt(Math.abs(f.predicted-f.actual)):"—"}</td><td>${d?"Completed":"Pending"}</td><td>${d?"":`<button class="btn secondary smallbtn" onclick="addActual('${f.id}')">Add result</button>`} <button class="btn danger smallbtn" onclick="deleteForecast('${f.id}')">×</button></td></tr>`}).join("");$("forecastEmpty").classList.toggle("hidden",forecasts.length>0)}
+function fillAI(){fillCompare()}
+function analyseRecord(){const r=research.find(x=>x.id===$("aiRecord").value);if(!r){$("aiOutput").textContent="Save a record first.";return}$("aiOutput").innerHTML=`<b>${safe(r.name)} · ${sport(r.sport).name}</b><br>${safe(r.category)}<br>${safe(r.label1||"Statistic 1")}: ${safe(r.value1||"Not entered")}<br>${safe(r.label2||"Statistic 2")}: ${safe(r.value2||"Not entered")}<br>Sample size: ${safe(r.sample||"Not entered")}<br>Source: ${safe(r.source||"Not entered")}<br><br><b>Notes</b><br>${safe(r.notes||"No notes entered.")}<br><br>Verify the date, sample size, role, availability, conditions and source before drawing conclusions.`}
+function summariseLibrary(){if(!research.length){$("aiOutput").textContent="No saved records.";return}const c={};research.forEach(r=>c[r.sport]=(c[r.sport]||0)+1);$("aiOutput").innerHTML=`<b>Research library: ${research.length} records</b><br>`+SPORTS.map(s=>`${s.name}: ${c[s.id]||0}`).join("<br>")}
+function updateDashboard(){$("statRecords").textContent=research.length;$("statForecasts").textContent=forecasts.length;renderResearch();renderForecasts();fillCompare()}
+function exportBackup(){Promise.all([dbGetAll()]).then(([hist])=>download("athlense-backup.json",JSON.stringify({app:"ATHLENSE",version:4,research,forecasts,manualEvents,history:hist},null,2),"application/json"))}
+async function importBackup(ev){const f=ev.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.research)||!Array.isArray(d.forecasts))throw Error("Invalid backup");if(!confirm("Replace current research and forecasts with backup?"))return;research=d.research;forecasts=d.forecasts;manualEvents=Array.isArray(d.manualEvents)?d.manualEvents:[];save();if(Array.isArray(d.history)){await dbClear();await dbPutMany(d.history)}updateDashboard();renderHistory();alert("Backup restored.")}catch(e){alert("Import failed: "+e.message)}finally{ev.target.value=""}}
+async function deleteEverything(){if(!confirm("Delete all ATHLENSE data in this browser?"))return;research=[];forecasts=[];manualEvents=[];save();await dbClear();historyRows=[];updateDashboard();renderHistory();alert("Local ATHLENSE data cleared.")}
+$("historySport").addEventListener("change",initSeasons);
+$("fixtureDate").value=dateToday();$("eventDate").value=dateToday();$("fDate").value=dateToday();
+(async()=>{await openDB();initSeasons();coverageRender();historyRows=await dbGetAll();updateDashboard();renderHistory()})();
+</script></body></html>
