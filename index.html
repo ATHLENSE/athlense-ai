@@ -3,58 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATHLENSE AI</title>
+<title>ATHLENSE AI | Sports Intelligence</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080d18;color:#eef3ff;font-family:Arial,sans-serif}
 header{padding:25px 7%;background:#101a2c;border-bottom:1px solid #26344c}
 h1{margin:0;font-size:27px;letter-spacing:3px}
 header p{color:#91a5c5;margin-bottom:0}
-main{padding:30px 7%;max-width:1300px;margin:auto}
+main{padding:30px 7%;max-width:1400px;margin:auto}
 h2{font-size:21px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+h3{font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
 .card{background:#121e32;border:1px solid #263752;border-radius:12px;padding:20px}
 .label{color:#91a5c5;font-size:13px}
 .value{font-size:25px;font-weight:bold;margin-top:12px}
-section{margin-top:30px}
+section{margin-top:32px}
 input{padding:12px;border-radius:7px;border:1px solid #344761;background:#101a2c;color:white;margin:5px 4px 5px 0;max-width:100%}
-button{padding:12px;border-radius:7px;border:0;background:#315ee8;color:white;cursor:pointer;margin:5px}
+button{padding:12px;border-radius:7px;border:0;background:#315ee8;color:white;cursor:pointer;margin:5px 4px 5px 0}
 button:hover{background:#4775ff}
+button:disabled{opacity:.5;cursor:wait}
 .delete{background:#8b3040}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;margin-top:15px;min-width:520px}
+table{width:100%;border-collapse:collapse;margin-top:15px;min-width:540px}
 th,td{text-align:left;padding:13px;border-bottom:1px solid #263752}
 th{color:#91a5c5}
 .notice{color:#a9bad5;font-size:13px;line-height:1.6}
+.status{padding:12px;background:#121e32;border-radius:8px;color:#a9bad5;font-size:13px;margin-top:12px}
+.game{background:#121e32;border:1px solid #263752;border-radius:10px;padding:16px;margin:12px 0}
+.game-teams{display:flex;justify-content:space-between;gap:15px;align-items:center}
+.team{flex:1}
+.score{font-size:22px;font-weight:bold;text-align:center}
+.game-status{color:#91a5c5;font-size:12px;margin-top:10px}
 footer{padding:30px 7%;color:#7185a6}
+@media(max-width:600px){
+ main{padding:22px 5%}
+ header{padding:22px 5%}
+ .game-teams{font-size:13px}
+ .score{font-size:18px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <h1>ATHLENSE AI</h1>
 <p>Sports Research & Statistical Intelligence</p>
 </header>
+
 <main>
 <h2>Research Dashboard</h2>
+
 <div class="grid">
-<div class="card"><div class="label">SPORT</div><div class="value">NBA</div></div>
-<div class="card"><div class="label">RESEARCH MODE</div><div class="value">Active</div></div>
-<div class="card"><div class="label">DATA CONNECTION</div><div class="value">Manual</div></div>
-<div class="card"><div class="label">FORECASTS LOGGED</div><div class="value" id="count">0</div></div>
+<div class="card">
+<div class="label">SPORT</div>
+<div class="value">NBA</div>
+</div>
+<div class="card">
+<div class="label">RESEARCH MODE</div>
+<div class="value">Active</div>
+</div>
+<div class="card">
+<div class="label">DATA SOURCE</div>
+<div class="value">ESPN</div>
+</div>
+<div class="card">
+<div class="label">RECORDS LOGGED</div>
+<div class="value" id="count">0</div>
+</div>
 </div>
 
 <section>
+<h2>NBA Fixtures & Scores</h2>
+<p class="notice">
+Scoreboard data is retrieved from ESPN's publicly accessible feed.
+Scores and fixtures may not always be available.
+</p>
+<button id="refreshButton" onclick="loadNBA()">Refresh NBA Data</button>
+<div id="nbaStatus" class="status">Connecting to NBA data...</div>
+<div id="nbaGames"></div>
+</section>
+
+<section>
 <h2>Player Research</h2>
-<p class="notice">Enter player statistics. Records save automatically in this browser.</p>
+<p class="notice">
+Enter player statistics for your research records. These figures are manually entered.
+</p>
+
 <input id="player" placeholder="Player name">
 <input id="team" placeholder="Team">
 <input id="points" type="number" min="0" placeholder="Points">
 <input id="rebounds" type="number" min="0" placeholder="Rebounds">
 <input id="assists" type="number" min="0" placeholder="Assists">
 <button onclick="addPlayer()">Add Research</button>
+
 <div class="table-wrap">
 <table>
-<thead><tr><th>Player</th><th>Team</th><th>Points</th><th>Rebounds</th><th>Assists</th><th>Action</th></tr></thead>
+<thead>
+<tr>
+<th>Player</th>
+<th>Team</th>
+<th>Points</th>
+<th>Rebounds</th>
+<th>Assists</th>
+<th>Action</th>
+</tr>
+</thead>
 <tbody id="records"></tbody>
 </table>
 </div>
@@ -62,42 +115,111 @@ footer{padding:30px 7%;color:#7185a6}
 
 <section>
 <h2>Forecast Tracking</h2>
-<p class="notice">Compare a recorded forecast with the actual result. This is a research log, not a betting tool.</p>
+<p class="notice">
+Record a numerical sports forecast and compare it with the actual result.
+The absolute error helps measure forecasting accuracy.
+</p>
+
 <input id="forecastName" placeholder="Player / team">
-<input id="forecast" placeholder="Forecast">
-<input id="actual" placeholder="Actual result">
+<input id="forecast" type="number" placeholder="Forecast value">
+<input id="actual" type="number" placeholder="Actual value">
 <button onclick="addForecast()">Log Result</button>
+
+<div class="grid">
+<div class="card">
+<div class="label">FORECASTS RECORDED</div>
+<div class="value" id="forecastCount">0</div>
+</div>
+<div class="card">
+<div class="label">AVERAGE ABSOLUTE ERROR</div>
+<div class="value" id="averageError">—</div>
+</div>
+</div>
+
 <div class="table-wrap">
 <table>
-<thead><tr><th>Subject</th><th>Forecast</th><th>Actual</th><th>Outcome</th><th>Action</th></tr></thead>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Forecast</th>
+<th>Actual</th>
+<th>Absolute Error</th>
+<th>Action</th>
+</tr>
+</thead>
 <tbody id="forecastRecords"></tbody>
 </table>
 </div>
 </section>
-<p class="notice" id="saveStatus">Your records are stored locally in this browser.</p>
+
+<div id="saveStatus" class="status">
+Your research records are stored in this browser.
+</div>
 </main>
-<footer>ATHLENSE AI · Research prototype · No live data connection yet</footer>
+
+<footer>
+ATHLENSE AI · Research prototype · NBA scoreboard connection
+</footer>
 
 <script>
 let players = [];
 let forecasts = [];
 
+const NBA_URL =
+"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard";
+
 function saveData(){
   try{
-    localStorage.setItem("athlensePlayers",JSON.stringify(players));
-    localStorage.setItem("athlenseForecasts",JSON.stringify(forecasts));
+    localStorage.setItem("athlensePlayersV2",JSON.stringify(players));
+    localStorage.setItem("athlenseForecastsV2",JSON.stringify(forecasts));
     document.getElementById("saveStatus").textContent =
-      "Saved in this browser.";
+      "Saved successfully in this browser.";
   }catch(error){
     document.getElementById("saveStatus").textContent =
-      "Could not save. Check your browser storage settings.";
+      "Unable to save. Check browser storage settings.";
+  }
+}
+
+// Supports records from the earlier dashboard version.
+function migrateOldData(key,type){
+  try{
+    const old = localStorage.getItem(key);
+    if(!old)return [];
+    const template=document.createElement("template");
+    template.innerHTML=old;
+    return Array.from(template.content.querySelectorAll("tr"))
+      .map(row=>{
+        const cells=Array.from(row.cells).map(c=>c.textContent.trim());
+        if(type==="players" && cells.length>=5){
+          return {
+            name:cells[0],team:cells[1],
+            points:cells[2],rebounds:cells[3],assists:cells[4]
+          };
+        }
+        if(type==="forecasts" && cells.length>=3){
+          const forecast=Number(cells[1]);
+          const actual=Number(cells[2]);
+          if(!Number.isFinite(forecast)||!Number.isFinite(actual))return null;
+          return {name:cells[0],forecast,actual};
+        }
+        return null;
+      }).filter(Boolean);
+  }catch(error){
+    return [];
   }
 }
 
 function loadData(){
   try{
-    players=JSON.parse(localStorage.getItem("athlensePlayers")||"[]");
-    forecasts=JSON.parse(localStorage.getItem("athlenseForecasts")||"[]");
+    const savedPlayers=localStorage.getItem("athlensePlayersV2");
+    const savedForecasts=localStorage.getItem("athlenseForecastsV2");
+
+    players=savedPlayers ? JSON.parse(savedPlayers) :
+      migrateOldData("athlensePlayers","players");
+
+    forecasts=savedForecasts ? JSON.parse(savedForecasts) :
+      migrateOldData("athlenseForecasts","forecasts");
+
     if(!Array.isArray(players))players=[];
     if(!Array.isArray(forecasts))forecasts=[];
   }catch(error){
@@ -105,21 +227,27 @@ function loadData(){
     forecasts=[];
   }
   render();
+  saveData();
+}
+
+function addCell(row,value){
+  const cell=document.createElement("td");
+  cell.textContent=value;
+  row.appendChild(cell);
 }
 
 function render(){
   const playerBody=document.getElementById("records");
   const forecastBody=document.getElementById("forecastRecords");
+
   playerBody.replaceChildren();
   forecastBody.replaceChildren();
 
   players.forEach((p,index)=>{
     const row=document.createElement("tr");
-    [p.name,p.team,p.points,p.rebounds,p.assists].forEach(value=>{
-      const cell=document.createElement("td");
-      cell.textContent=value;
-      row.appendChild(cell);
-    });
+    [p.name,p.team,p.points,p.rebounds,p.assists]
+      .forEach(value=>addCell(row,value));
+
     const action=document.createElement("td");
     const btn=document.createElement("button");
     btn.className="delete";
@@ -132,12 +260,10 @@ function render(){
 
   forecasts.forEach((f,index)=>{
     const row=document.createElement("tr");
-    [f.name,f.forecast,f.actual,
-     f.forecast===f.actual?"Match":"Different"].forEach(value=>{
-      const cell=document.createElement("td");
-      cell.textContent=value;
-      row.appendChild(cell);
-    });
+    const error=Math.abs(Number(f.forecast)-Number(f.actual));
+    [f.name,f.forecast,f.actual,error.toFixed(1)]
+      .forEach(value=>addCell(row,value));
+
     const action=document.createElement("td");
     const btn=document.createElement("button");
     btn.className="delete";
@@ -148,7 +274,16 @@ function render(){
     forecastBody.appendChild(row);
   });
 
-  document.getElementById("count").textContent=forecasts.length;
+  document.getElementById("count").textContent=players.length;
+  document.getElementById("forecastCount").textContent=forecasts.length;
+
+  if(forecasts.length){
+    const average=forecasts.reduce((sum,f)=>
+      sum+Math.abs(Number(f.forecast)-Number(f.actual)),0)/forecasts.length;
+    document.getElementById("averageError").textContent=average.toFixed(1);
+  }else{
+    document.getElementById("averageError").textContent="—";
+  }
 }
 
 function addPlayer(){
@@ -174,15 +309,20 @@ function addPlayer(){
 
 function addForecast(){
   const name=document.getElementById("forecastName").value.trim();
-  const forecast=document.getElementById("forecast").value.trim();
-  const actual=document.getElementById("actual").value.trim();
+  const forecast=document.getElementById("forecast").value;
+  const actual=document.getElementById("actual").value;
 
-  if(!name||!forecast||!actual){
+  if(!name||forecast===""||actual===""){
     alert("Complete all forecast fields.");
     return;
   }
 
-  forecasts.push({name,forecast,actual});
+  forecasts.push({
+    name,
+    forecast:Number(forecast),
+    actual:Number(actual)
+  });
+
   saveData();
   render();
 
@@ -203,7 +343,92 @@ function deleteForecast(index){
   render();
 }
 
+// NBA scoreboard connection
+async function loadNBA(){
+  const status=document.getElementById("nbaStatus");
+  const games=document.getElementById("nbaGames");
+  const button=document.getElementById("refreshButton");
+
+  status.textContent="Loading NBA scoreboard...";
+  button.disabled=true;
+
+  try{
+    const response=await fetch(NBA_URL,{
+      headers:{"Accept":"application/json"}
+    });
+
+    if(!response.ok){
+      throw new Error("Data provider returned HTTP "+response.status);
+    }
+
+    const data=await response.json();
+    const events=data.events||[];
+
+    games.replaceChildren();
+
+    if(events.length===0){
+      status.textContent="No games are currently listed in this scoreboard response.";
+      return;
+    }
+
+    events.forEach(event=>{
+      const competition=event.competitions?.[0];
+      const competitors=competition?.competitors||[];
+
+      const away=competitors.find(t=>t.homeAway==="away");
+      const home=competitors.find(t=>t.homeAway==="home");
+
+      if(!away||!home)return;
+
+      const card=document.createElement("div");
+      card.className="game";
+
+      const teams=document.createElement("div");
+      teams.className="game-teams";
+
+      const awayName=document.createElement("div");
+      awayName.className="team";
+      awayName.textContent=away.team?.displayName||"Away team";
+
+      const score=document.createElement("div");
+      score.className="score";
+      score.textContent=(away.score??"—")+" : "+(home.score??"—");
+
+      const homeName=document.createElement("div");
+      homeName.className="team";
+      homeName.style.textAlign="right";
+      homeName.textContent=home.team?.displayName||"Home team";
+
+      teams.append(awayName,score,homeName);
+
+      const gameStatus=document.createElement("div");
+      gameStatus.className="game-status";
+      gameStatus.textContent=
+        event.status?.type?.detail||
+        event.status?.type?.shortDetail||
+        "Status unavailable";
+
+      card.append(teams,gameStatus);
+      games.appendChild(card);
+    });
+
+    status.textContent=
+      "Successfully retrieved "+events.length+
+      " listed NBA game(s). Last refreshed: "+
+      new Date().toLocaleString();
+
+  }catch(error){
+    status.textContent=
+      "NBA data could not be loaded. Check your connection and try again. "+
+      error.message;
+  }finally{
+    button.disabled=false;
+  }
+}
+
+// Load saved research and then request the scoreboard.
 loadData();
+loadNBA();
 </script>
 </body>
 </html>
