@@ -101,7 +101,28 @@ document.getElementById('count').textContent=count;
 document.getElementById('forecastName').value="";
 document.getElementById('forecast').value="";
 document.getElementById('actual').value="";
-}
+}// ATHLENSE AI - Automatic browser saving
+const originalAddPlayer = addPlayer;
+addPlayer = function() {
+  originalAddPlayer();
+  localStorage.setItem("athlensePlayers", document.getElementById("records").innerHTML);
+};
+
+const originalAddForecast = addForecast;
+addForecast = function() {
+  originalAddForecast();
+  localStorage.setItem("athlenseForecasts", document.getElementById("forecastRecords").innerHTML);
+};
+
+window.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("records").innerHTML =
+    localStorage.getItem("athlensePlayers") || "";
+
+  document.getElementById("forecastRecords").innerHTML =
+    localStorage.getItem("athlenseForecasts") || "";
+
+  count = document.getElementById("forecastRecords").children.length;
+  document.getElementById("count").textContent = count;
 </script>
 </body>
 </html>
