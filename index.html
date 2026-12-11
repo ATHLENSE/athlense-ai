@@ -346,57 +346,84 @@ function seasonDates(id,season){
 }
 
 /* HISTORICAL ARCHIVE */
+/* HISTORICAL ARCHIVE — CLOUDFLARE DATABASE */
 async function fetchHistory(){
- const s=sport($("historySport").value),season=$("historySeason").value,btn=$("fetchHistoryBtn");
- btn.disabled=true;btn.textContent="Fetching…";
- $("historyHelp").textContent=`Connecting to ${s.source} for ${s.name} ${season}…`;
- let rows=[];
+ const s=sport($("historySport").value);
+ const season=$("historySeason").value;
+ const btn=$("fetchHistoryBtn");
+ const API="https://athlense-api.leotredrea20.workers.dev";
+
+ btn.disabled=true;
+ btn.textContent="Loading...";
+ $("historyHelp").textContent="Connecting to ATHLENSE historical database...";
+
  try{
-  if(s.id==="afl"){
-   const data=await fetchJSON(`https://api.squiggle.com.au/?q=games;year=${encodeURIComponent(season)}`);
-   rows=(data.games||[]).map(g=>({
-    id:`afl-${g.id}`,sport:"afl",season,date:g.date||"",
-    event:`${g.hteam||"Home"} vs ${g.ateam||"Away"}`,
-    home:g.hteam||"",away:g.ateam||"",
-    score:`${g.hscore??"—"} - ${g.ascore??"—"}`,
-    source:"Squiggle API",status:g.complete===100?"Final":"Scheduled"
-   }));
-  }else if(["nba","soccer","nbl"].includes(s.id)){
-   const [start,end]=seasonDates(s.id,season);
-   const path=s.id==="nba"?"basketball/nba":s.id==="nbl"?"basketball/nbl":"soccer/eng.1";
-   const data=await fetchJSON(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard?dates=${start}-${end}&limit=1000`);
-   rows=(data.events||[]).map(e=>{
-    const c=e.competitions?.[0]?.competitors||[];
-    const h=c.find(x=>x.homeAway==="home")||c[0]||{};
-    const a=c.find(x=>x.homeAway==="away")||c[1]||{};
-    return {id:`${s.id}-${e.id}`,sport:s.id,season,date:(e.date||"").slice(0,10),
-     event:e.name||`${h.team?.displayName||"Home"} vs ${a.team?.displayName||"Away"}`,
-     home:h.team?.displayName||"",away:a.team?.displayName||"",
-     score:`${h.score??"—"} - ${a.score??"—"}`,
-     source:"ESPN public scoreboard",status:e.status?.type?.description||"Unknown"};
-   });
-  }else{
-   throw new Error(`${s.name} historical data needs a CSV or JSON import in this version.`);
+  if(!["nba","afl","soccer"].includes(s.id)){
+   throw new Error("Cloud historical archive currently supports NBA, AFL and soccer.");
   }
-  if(!rows.length)throw new Error("The source returned no records. Try another season or import a dataset.");
+
+  const response=await fetch(
+   `${API}/api/history?sport=${encodeURIComponent(s.id)}`
+  );
+
+  if(!response.ok){
+   throw new Error(`Database returned HTTP ${response.status}`);
+  }
+
+  const data=await response.json();
+
+  if(!Array.isArray(data.games)){
+   throw new Error("Database response did not contain a games list.");
+  }
+
+  const rows=data.games
+   .filter(g=>!season||g.season===season)
+   .map(g=>({
+    id:"cloud-"+g.id,
+    sport:g.sport,
+    season:g.season,
+    date:g.game_date||"",
+    event:g.event||`${g.home_team} vs ${g.away_team}`,
+    home:g.home_team||"",
+    away:g.away_team||"",
+    score:`${g.home_score} - ${g.away_score}`,
+    source:g.source||"ATHLENSE Cloud Database",
+    status:"Final"
+   }));
+
+  if(!rows.length){
+   throw new Error(`No ${s.name} games found for ${season}.`);
+  }
+
   const existing=new Set(historyRows.map(r=>r.id));
   const newRows=rows.filter(r=>!existing.has(r.id));
+
   historyRows.push(...newRows);
+
   saveAll();
-  $("historyHelp").innerHTML=`<strong>Fetch complete:</strong> ${newRows.length} new ${s.name} records saved for ${safe(season)}. ${rows.length-newRows.length} duplicates skipped. Verify season completeness and source coverage.`;
-  $("providerStatus").textContent=`Last fetch: ${s.name} ${season} · ${rows.length} source records.`;
-  setStatus("Historical data loaded");
+  renderHistory();
+
+  $("historyHelp").innerHTML=
+   `<strong>Cloud archive connected!</strong> ${rows.length} records found for ${safe(season)}. ${newRows.length} new records saved.`;
+
+  $("providerStatus").textContent=
+   `ATHLENSE Cloud Database · ${rows.length} ${s.name} records`;
+
+  setStatus("Cloud historical archive connected");
+
  }catch(error){
-  $("historyHelp").innerHTML=`<strong>Source unavailable:</strong> ${safe(error.message)}<br>No data has been invented. You can try another season or import a CSV / JSON dataset.`;
-  $("providerStatus").textContent=`${s.name}: ${error.message}`;
-  setStatus("Feed unavailable");
+  $("historyHelp").innerHTML=
+   `<strong>Archive error:</strong> ${safe(error.message)}`;
+
+  $("providerStatus").textContent=error.message;
+  setStatus("Archive unavailable");
+
  }finally{
   btn.disabled=false;
   btn.textContent="Fetch historical data";
   renderHistory();
  }
 }
-
 function parseCSV(text){
  const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim());
  if(lines.length<2)return[];
